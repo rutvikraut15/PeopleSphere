@@ -1,4 +1,4 @@
-# NexusHR — Enterprise Human Resource Management System (HRMS)
+# PeopleSphere — Enterprise Human Resource Management System (HRMS)
 
 An enterprise-grade, full-stack Human Resource Management System built with **Java 21**, **Spring Boot 4**, **Spring Security + JWT**, **Oracle Database**, and **React 19 + TypeScript + Tailwind CSS**.
 
