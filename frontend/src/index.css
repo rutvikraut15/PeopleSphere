@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ps-midnight: #0B1324;
+    --ps-navy: #16233B;
+    --ps-indigo: #3B5BDB;
+    --ps-indigo-hover: #2F4BC4;
+    --ps-teal: #0D9488;
+    --ps-teal-bright: #14B8A6;
+    --ps-canvas: #F6F7FB;
+    --ps-surface: #FFFFFF;
+    --ps-surface-muted: #F9FAFC;
+    --ps-border: #E5E9F2;
+    --ps-border-strong: #CBD5E1;
+    --ps-ink: #0F172A;
+    --ps-ink-secondary: #475569;
+    --ps-ink-muted: #64748B;
+    --ps-success: #059669;
+    --ps-warning: #D97706;
+    --ps-danger: #E11D48;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--ps-canvas);
+    color: var(--ps-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-surface border border-line rounded-xl shadow-card;
+  }
+
+  .card-interactive {
+    @apply bg-surface border border-line rounded-xl shadow-card transition-all duration-200
+    hover:border-line-strong hover:shadow-elevated;
+  }
+
+  .surface-well {
+    @apply bg-surface-muted border border-line rounded-xl;
+  }
+
+  .input-field {
+    @apply w-full h-10 rounded-lg border border-line bg-white px-3.5 text-sm text-ink
+    placeholder:text-ink-subtle shadow-xs transition-all duration-150
+    hover:border-line-strong focus:border-indigo focus:outline-none focus:ring-[3px] focus:ring-indigo/15
+    aria-[invalid=true]:border-status-danger aria-[invalid=true]:focus:ring-status-danger/15
+    disabled:bg-surface-muted disabled:text-ink-muted disabled:cursor-not-allowed;
+  }
+
+  .textarea-field {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink
+    placeholder:text-ink-subtle shadow-xs transition-all duration-150
+    hover:border-line-strong focus:border-indigo focus:outline-none focus:ring-[3px] focus:ring-indigo/15
+    aria-[invalid=true]:border-status-danger aria-[invalid=true]:focus:ring-status-danger/15
+    disabled:bg-surface-muted disabled:text-ink-muted disabled:cursor-not-allowed;
+  }
+
+  .input-compact {
+    @apply h-9 rounded-lg border border-line bg-white px-3 text-xs font-medium text-ink
+    shadow-xs transition-all duration-150
+    hover:border-line-strong focus:border-indigo focus:outline-none focus:ring-[3px] focus:ring-indigo/15;
+  }
+
+  select.input-field,
+  select.input-compact {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-right: 2.25rem;
+    line-height: 1.25;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 15px 15px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-10 rounded-lg bg-indigo px-4 text-sm font-semibold text-white
+    shadow-xs transition-all duration-150 hover:bg-indigo-hover active:scale-[0.985]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo/40 focus-visible:ring-offset-2
+    disabled:opacity-55 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 h-10 rounded-lg border border-line bg-white px-4 text-sm font-medium text-ink
+    shadow-xs transition-all duration-150 hover:bg-surface-muted hover:border-line-strong active:scale-[0.985]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo/25 focus-visible:ring-offset-1
+    disabled:opacity-55 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 h-9 rounded-lg px-3 text-sm font-medium text-ink-secondary
+    transition-colors duration-150 hover:bg-surface-muted hover:text-ink
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo/25;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 h-10 rounded-lg bg-status-danger px-4 text-sm font-semibold text-white
+    shadow-xs transition-all duration-150 hover:bg-rose-700 active:scale-[0.985]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 focus-visible:ring-offset-2
+    disabled:opacity-55 disabled:pointer-events-none;
+  }
+
+  .btn-sm {
+    @apply h-8 px-3 text-xs rounded-lg;
+  }
+
+  .table-header-row {
+    @apply border-b border-line bg-surface-muted/90 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted;
+  }
+
+  .table-body-row {
+    @apply transition-colors duration-150 hover:bg-indigo-50/35;
+  }
+
+  .field-label {
+    @apply block text-xs font-semibold text-ink mb-1.5;
+  }
+
+  .section-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print optimization for Payslip statement */
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body.printing-modal #root {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  [role="dialog"] {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+  [role="dialog"] > div {
+    box-shadow: none !important;
+    border: 1px solid #E5E9F2 !important;
+    max-width: 100% !important;
+  }
+  [role="dialog"] .overflow-y-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Refined minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
